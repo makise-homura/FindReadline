@@ -57,16 +57,6 @@ This will define the following variables:
 ``Readline_VERSION``
   The version of the Readline library which was found, if available.
 
-Cache Variables
-^^^^^^^^^^^^^^^
-
-The following cache variables may also be set:
-
-``Readline_INCLUDE_DIR``
-  The directory containing ``readline.h``.
-``Readline_LIBRARY``
-  The path to the Readline library.
-
 #]=======================================================================]
 
 # Predefined directories

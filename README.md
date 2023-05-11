@@ -1,0 +1,86 @@
+# FindReadline
+
+FindReadline module for CMake >= 3.20.
+
+## Features
+
+* Supports searching in POSIX directories (e.g. `/usr/include`, `/usr/lib`)
+* Supports searching in triple-marked directories (e.g. `/usr/include/x86_64-linux-gnu`, `/usr/lib/x86_64-linux-gnu`); can be disabled
+* Supports searching in MSYS installation under Windows; can be disabled
+* Supports searching in GnuWin32 installation under Windows; can be disabled
+* Supports searching in predefined installation directory (e.g. `/opt/readline`, `c:/gnuwin32/readline`)
+* Supports searching in predefined include and library directory (e.g. `/opt/readline/headers` and `/opt/readline/libraries`)
+* MSYS directory and compiler can be predefined rather than found using CMake `FindMsys` module
+* GnuWin32 directory can be predefined rather than found using registry
+
+## Usage
+
+Consider readline is needed for target `<TARGET>`, and you have `FindReadline.cmake` at `<MOD_DIR>`.
+
+Add this to your `CMakeLists.txt`:
+
+```
+set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH}" <MOD_DIR>)
+find_package(Readline REQUIRED)
+if(Readline_FOUND)
+    target_include_directories(<TARGET> PRIVATE ${Readline_INCLUDE_DIRS})
+    target_link_directories(<TARGET> PRIVATE ${Readline_LIBRARY_DIRS})
+    target_link_libraries(<TARGET> ${Readline_LIBRARIES})
+endif()
+
+```
+
+or, if readline is not absolutely required, and you are using flag like `USE_READLINE` to found out if it is usable,
+
+```
+set(CMAKE_MODULE_PATH "${CMAKE_MODULE_PATH}" <MOD_DIR>)
+find_package(Readline)
+if(Readline_FOUND)
+    target_compile_options(<TARGET> PRIVATE "-DUSE_READLINE=1")
+    target_include_directories(<TARGET> PRIVATE ${Readline_INCLUDE_DIRS})
+    target_link_directories(<TARGET> PRIVATE ${Readline_LIBRARY_DIRS})
+    target_link_libraries(<TARGET> ${Readline_LIBRARIES})
+endif()
+```
+
+### Input CMake variables
+
+* `Readline_INSTALL_PATH`: Suggested directory where Readline is installed.
+* `Readline_INCLUDE_DIRS`: Suggested include directories needed to use Readline.
+* `Readline_LIBRARY_DIRS`: Suggested library directories needed to use Readline.
+* `Readline_DONT_SEARCH_MSYS`: On Windows, don't try to search readline in MSYS.
+* `Readline_DONT_SEARCH_GW32`: On Windows, don't try to search readline in GnuWin32.
+* `Readline_DONT_SEARCH_TRIPLE`: On POSIX, don't try to search readline in tpiple-specific directories.
+* `MSYS_INSTALL_PATH`: On Windows, explicitly set MSYS installation path.
+* `MSYS_COMPILER_DIR`: MSYS compiler used (`mingw32`, `mingw64`, `clang32`, `clang64`).
+* `GW32_INSTALL_PATH`: On Windows, explicitly set GnuWin32 installation path.
+
+### Search order
+
+* `Readline_INCLUDE_DIRS` and `Readline_LIBRARY_DIRS`, if specified.
+* `Readline_INSTALL_PATH`, if specified.
+* `pkg-config`, if found.
+* MSYS, if not disabled (only on Windows).
+* GnuWin32, if not disabled (only on Windows).
+* triple-marked library and include subdirectories, if not disabled (only on Unix).
+* POSIX library and include subdirectories (only on Unix).
+
+### Output CMake variables
+
+* `Readline_FOUND`: True if the system has the Readline library.
+* `Readline_INCLUDE_DIRS`: Include directories needed to use Readline.
+* `Readline_LIBRARY_DIRS`: Library directories needed to use Readline.
+* `Readline_LIBRARIES`: Libraries needed to link to Readline.
+* `Readline_VERSION`: The version of the Readline library which was found, if available.
+
+## Windows notes
+
+The fastest way to use Readline on Windows is using MSYS and its corresponding package:
+```
+wget https://github.com/msys2/msys2-installer/releases/download/2021-07-25/msys2-x86_64-20210725.exe
+msys2-x86_64-20210725.exe
+set PATH=%PATH%;c:\msys64\usr\bin
+pacman -S mingw-w64-x86_64-readline
+```
+
+Don't forget to add path to `libreadline8.dll` (e.g. `c:\msys64\mingw64\bin`) or so to your `PATH`, or you won't be able to run dynamically linked binaries.
