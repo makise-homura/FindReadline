@@ -133,9 +133,9 @@ Edit `findreadline/cdash/env.cmake` to define path to your make utility.
 
 Edit `findreadline/cdash/local.cmake` to set `CTEST_SITE` and `CTEST_BUILD_NAME`.
 
-Create a task to run, e.g., each day at 4:00 AM that executes `findreadline/cdash/run_tests.windows.bat`.
+Create a task to run, e.g., each day at 4:00 AM that executes `run_tests.windows.bat` with current directory of `findreadline/cdash` relative to user's home directory.
 
-Test it by running `run_tests.windows.bat`.
+Test it by running `run_tests.windows.bat` from `findreadline/cdash`.
 
 If you get an upload error like this:
 ```
@@ -146,3 +146,9 @@ Try adding the following line:
 set(CTEST_CURL_OPTIONS "CURLOPT_SSL_VERIFYPEER_OFF;CURLOPT_SSL_VERIFYHOST_OFF")
 ```
 before all `set()` expressions in `findreadline/cdash/local.cmake`.
+
+If test fails with error like:
+```
+execute_process abnormal exit: Exit code 0xc0000135
+```
+check if you have installed readline correctly, e.g. you must have `readline8.dll` available in `PATH`.
