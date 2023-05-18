@@ -4,5 +4,5 @@ export PATH=/usr/local/bin:/usr/bin:/bin
 export http_proxy=http://192.168.0.2:8080
 export https_proxy=http://192.168.0.2:8080
 
-ctest -j32 -S /var/ci_user/find_readline/local.cmake -V
-rm -rf ~/My\ Tests
+ctest -j32 -S ~/findreadline/cdash/local.cmake -V
+rm -rf ~/FindReadline\ Tests

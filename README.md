@@ -15,7 +15,7 @@ FindReadline module for CMake >= 3.20.
 
 ## Usage
 
-Consider readline is needed for target `<TARGET>`, and you have `FindReadline.cmake` at `<MOD_DIR>`.
+Consider readline is needed for target `<TARGET>`, and you have `FindReadline.cmake` at `<MOD_DIR>` (usually `${CMAKE_CURRENT_LIST_DIR}`).
 
 Add this to your `CMakeLists.txt`:
 
@@ -92,13 +92,13 @@ Don't forget to add path to `libreadline8.dll` (e.g. `c:\msys64\mingw64\bin`) or
 Install all prerequistes needed for build, and also git and vncserver.
 
 ```
-useradd -d /var/ci_user -m ci_user
-su - ci_user
+sudo useradd -d /var/ci_user -m ci_user
+sudo su - ci_user
 git clone https://gitlab.com/makise-homura/findreadline.git
 cd findreadline/cdash
 ln -s run_tests.linux run_tests
 exit
-cp ~ci_user/findreadline/cdash/findreadline-testing.cron /etc/cron.d/findreadline-testing
+sudo cp ~ci_user/findreadline/cdash/findreadline-testing.cron /etc/cron.d/findreadline-testing
 ```
 
 Edit `~ci_user/findreadline/cdash/run_tests.linux` to change proxy addresses, if needed.
