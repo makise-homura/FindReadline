@@ -1,0 +1,1 @@
+15 3 * * * ci_user /bin/bash /var/ci_user/findreadline/cdash/run_tests

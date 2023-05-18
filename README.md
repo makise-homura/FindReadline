@@ -84,3 +84,65 @@ pacman -S mingw-w64-x86_64-readline
 ```
 
 Don't forget to add path to `libreadline8.dll` (e.g. `c:\msys64\mingw64\bin`) or so to your `PATH`, or you won't be able to run dynamically linked binaries.
+
+## CDash testing
+
+### Linux
+
+Install all prerequistes needed for build, and also git and vncserver.
+
+```
+useradd -d /var/ci_user -m ci_user
+su - ci_user
+git clone https://gitlab.com/makise-homura/findreadline.git
+cd findreadline/cdash
+ln -s run_tests.linux run_tests
+exit
+cp ~ci_user/findreadline/cdash/findreadline-testing.cron /etc/cron.d/findreadline-testing
+```
+
+Edit `~ci_user/findreadline/cdash/run_tests.linux` to change proxy addresses, if needed.
+
+Edit `~ci_user/findreadline/cdash/local.cmake` to set `CTEST_SITE` and `CTEST_BUILD_NAME`.
+
+You may set `CTEST_CONFIG_OPTIONS` if you need, e.g. you may specify something like `"-DCMAKE_CXX_COMPILER=g++-7.3"` to change C++ compiler.
+
+Test it by running `sudo -i -u ci_user /var/ci_user/findreadline/cdash/run_tests`.
+
+### Windows
+
+Install all prerequistes needed for build, and also git.
+
+Check git, CMake/CTest, and gcc/g++ are in your system-wide PATH. Note the following-like paths:
+```
+C:\Program Files\Git\cmd;
+C:\Program Files\CMake\bin;
+```
+
+Create a user account for testing and log in under it.
+
+Clone the repository:
+
+```
+git clone https://gitlab.com/makise-homura/findreadline.git
+```
+
+Edit `findreadline/cdash/run_tests.windows.bat` to change proxy addresses, if needed.
+
+Edit `findreadline/cdash/env.cmake` to define path to your make utility.
+
+Edit `findreadline/cdash/local.cmake` to set `CTEST_SITE` and `CTEST_BUILD_NAME`.
+
+Create a task to run, e.g., each day at 4:00 AM that executes `findreadline/cdash/run_tests.windows.bat`.
+
+Test it by running `run_tests.windows.bat`.
+
+If you get an upload error like this:
+```
+schannel: next InitializeSecurityContext failed: Unknown error (0x80092013)
+```
+Try adding the following line:
+```
+set(CTEST_CURL_OPTIONS "CURLOPT_SSL_VERIFYPEER_OFF;CURLOPT_SSL_VERIFYHOST_OFF")
+```
+before all `set()` expressions in `findreadline/cdash/local.cmake`.
