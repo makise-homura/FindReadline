@@ -140,8 +140,8 @@ message(DEBUG "  - by MSYS:            ${MS_Readline_LIBRARY_DIRS}")
 message(DEBUG "  - by GnuWin32:        ${GW_Readline_LIBRARY_DIRS}")
 message(DEBUG "  - UNIX fallback:      ${UX_Readline_LIBRARY_DIRS}")
 
-find_path(Readline_INCLUDE_DIR NAMES readline/readline.h PATHS ${Readline_INCLUDE_DIRS} ${PD_Readline_INCLUDE_DIRS} ${PC_Readline_INCLUDE_DIRS} ${MS_Readline_INCLUDE_DIRS} ${GW_Readline_INCLUDE_DIRS} ${UX_Readline_INCLUDE_DIRS})
-find_library(Readline_LIBRARY NAMES readline PATHS ${Readline_LIBRARY_DIRS} ${PD_Readline_LIBRARY_DIRS} ${PC_Readline_LIBRARY_DIRS} ${MS_Readline_LIBRARY_DIRS} ${GW_Readline_LIBRARY_DIRS} ${UX_Readline_LIBRARY_DIRS})
+find_path(Readline_INCLUDE_DIR NAMES readline/readline.h PATHS ${Readline_INCLUDE_DIRS} ${PD_Readline_INCLUDE_DIRS} ${PC_Readline_INCLUDE_DIRS} ${MS_Readline_INCLUDE_DIRS} ${GW_Readline_INCLUDE_DIRS} ${UX_Readline_INCLUDE_DIRS} NO_DEFAULT_PATH)
+find_library(Readline_LIBRARY NAMES readline PATHS ${Readline_LIBRARY_DIRS} ${PD_Readline_LIBRARY_DIRS} ${PC_Readline_LIBRARY_DIRS} ${MS_Readline_LIBRARY_DIRS} ${GW_Readline_LIBRARY_DIRS} ${UX_Readline_LIBRARY_DIRS} NO_DEFAULT_PATH)
 set(Readline_VERSION ${PC_Readline_VERSION})
 
 include(FindPackageHandleStandardArgs)
